@@ -745,6 +745,8 @@ button {
   border-radius: 7px;
   font-size: 0.85rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.14s ease;
 }
 
@@ -780,6 +782,8 @@ button {
   color: var(--text-secondary);
   font-size: 0.83rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.14s ease;
 }
 
@@ -794,6 +798,7 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
+  flex-shrink: 0;
   background: var(--border-strong);
 }
 
@@ -2106,6 +2111,10 @@ mark {
   .q-footer {
     display: none;
   }
+  #toggleStarBtn,
+  #examFlagBtn {
+    display: none;
+  }
   .swipe-hint {
     display: block;
   }
@@ -2262,6 +2271,7 @@ mark {
     display: none;
   }
   .segmented {
+    display: flex;
     width: 100%;
     overflow-x: auto;
     flex-wrap: nowrap;
@@ -2270,6 +2280,7 @@ mark {
   }
   .seg-btn {
     flex-shrink: 0;
+    white-space: nowrap;
     padding: 6px 11px;
     font-size: 0.82rem;
   }
@@ -2281,25 +2292,33 @@ mark {
   }
   .toggle-chip {
     flex-shrink: 0;
-    padding: 6px 9px;
+    white-space: nowrap;
+    padding: 6px 10px;
     font-size: 0.8rem;
   }
   .question-card {
-    padding: 16px 14px 18px;
+    padding: 15px 14px 16px;
     border-radius: 14px;
   }
   .q-header {
-    padding-bottom: 12px;
-    margin-bottom: 14px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
   }
   .q-stem {
-    margin-bottom: 16px;
-    line-height: 1.68;
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+  .options-list {
+    gap: 9px;
   }
   .option-btn {
-    min-height: 50px;
-    padding: 12px 13px;
-    gap: 11px;
+    min-height: 48px;
+    padding: 11px 13px;
+    gap: 10px;
+  }
+  .feedback-box {
+    margin-top: 14px;
+    padding: 12px 14px;
   }
   .options-list.judge-grid {
     grid-template-columns: repeat(2, 1fr);
