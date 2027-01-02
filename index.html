@@ -1970,60 +1970,18 @@ mark {
 }
 
 /* ==========================================================================
-   Mobile Navigation, Bottom Sheet Drawer & Responsive Adjustments
+   Mobile Mode Launcher, Immersive Quiz Screen & Responsive Adjustments
    ========================================================================== */
 
-.swipe-hint {
-  display: none;
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 14px;
-}
-
-.mobile-thumb-bar {
+.mobile-only,
+.immersive-topbar,
+.mobile-subbar,
+.mobile-thumb-bar,
+.stem-inline-badge {
   display: none;
 }
 
-.mobile-nav {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  background: var(--surface);
-  background: color-mix(in srgb, var(--surface) 95%, transparent);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
-  padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
-  gap: 4px;
-}
-
-.mobile-nav-btn {
-  flex: 1;
-  padding: 5px 4px;
-  border: none;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  font-weight: 600;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: 46px;
-  transition: color 0.14s ease, background 0.14s ease;
-}
-
-.mobile-nav-btn.active {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-/* Mobile Slide-Up Bottom Sheet */
+/* Mobile Slide-Up Bottom Sheet (Palette & Note Editor) */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -2038,7 +1996,7 @@ mark {
 .sheet-panel {
   width: 100%;
   max-width: 640px;
-  max-height: 80vh;
+  max-height: 82vh;
   overflow-y: auto;
   background: var(--surface);
   border-top: 1px solid var(--border);
@@ -2087,6 +2045,186 @@ mark {
   to { transform: translateY(0); opacity: 1; }
 }
 
+/* Mobile Mode Launcher Styles (Active <= 720px) */
+.mhome-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mhome-stats {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mhome-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.mhome-stat strong {
+  display: block;
+  font-size: 1.08rem;
+  line-height: 1.2;
+}
+
+.mhome-stat span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.mhome-resume-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.96rem;
+  border-radius: 11px;
+}
+
+.mhome-card {
+  padding: 14px;
+}
+
+.mhome-section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mhome-type-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.mtype-pill {
+  padding: 8px 4px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.14s ease;
+}
+
+.mtype-pill small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-top: 1px;
+}
+
+.mtype-pill.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.mhome-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.mmode-btn {
+  padding: 13px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.mmode-btn:active {
+  transform: scale(0.975);
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.mmode-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mmode-btn strong {
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.mmode-btn span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mmode-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.mhome-prefs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.mhome-prefs .toggle-chip {
+  flex: 1;
+  justify-content: center;
+  padding: 8px 10px;
+}
+
+.mhome-tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mtool-btn {
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mtool-btn:active {
+  transform: scale(0.98);
+}
+
+.mtool-btn strong {
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.mtool-btn span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
 @media (max-width: 980px) {
   .dash-hero {
     grid-template-columns: 1fr;
@@ -2096,9 +2234,7 @@ mark {
   .result-breakdown {
     grid-template-columns: 1fr;
   }
-  .drill-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .drill-grid,
   .custom-exam-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2108,260 +2244,343 @@ mark {
   .workspace-grid > .palette-card {
     display: none;
   }
-  .q-footer {
-    display: none;
+
+  /* Immersive Distraction-Free Practice & Active Exam */
+  body.immersive-focus .topbar,
+  body.immersive-focus .practice-toolbar,
+  body.immersive-focus .custom-banner,
+  body.immersive-focus .exam-banner,
+  body.immersive-focus .q-header,
+  body.immersive-focus .q-hint,
+  body.immersive-focus .q-submit-row,
+  body.immersive-focus .q-footer,
+  body.immersive-focus .note-box {
+    display: none !important;
   }
-  #toggleStarBtn,
-  #examFlagBtn {
-    display: none;
+
+  body.immersive-focus .main-content {
+    padding: calc(48px + env(safe-area-inset-top)) 0 calc(62px + env(safe-area-inset-bottom));
+    max-width: 100%;
   }
-  .swipe-hint {
-    display: block;
+
+  body.immersive-focus .immersive-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 48;
+    height: calc(46px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 10px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
   }
-  .mobile-thumb-bar {
+
+  .imm-back-btn {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 8px 6px 4px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+  }
+
+  .imm-back-btn:active {
+    background: var(--bg-subtle);
+  }
+
+  .imm-center-btn {
+    border: none;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    max-width: 52vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .imm-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .imm-icon-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .imm-icon-btn:active {
+    background: var(--bg-subtle);
+  }
+
+  .imm-icon-btn.starred {
+    color: var(--warning);
+  }
+
+  .imm-icon-btn.primary-pill {
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 0 11px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+  }
+
+  .imm-icon-btn.soft-pill {
+    background: var(--indigo-soft);
+    border-color: var(--indigo-border);
+    color: var(--indigo);
+    height: 30px;
+    border-radius: var(--radius-pill);
+  }
+
+  body.immersive-focus .question-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 14px 16px 14px;
+  }
+
+  body.immersive-focus .stem-inline-badge {
+    display: inline-flex;
+    vertical-align: 2px;
+    margin-right: 6px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+  }
+
+  body.immersive-focus .q-stem {
+    font-size: var(--q-stem-size);
+    line-height: 1.6;
+    margin: 0 0 14px;
+  }
+
+  body.immersive-focus .options-list {
+    gap: 8px;
+  }
+
+  body.immersive-focus .option-btn {
+    min-height: 46px;
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 11px;
+  }
+
+  body.immersive-focus .option-key {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+  }
+
+  body.immersive-focus .q-submit-row {
+    margin-top: 12px;
+  }
+
+  body.immersive-focus .feedback-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 11px;
+  }
+
+  body.immersive-focus .feedback-title {
+    font-size: 0.88rem;
+    margin-bottom: 4px;
+  }
+
+  body.immersive-focus .feedback-detail {
+    font-size: 0.86rem;
+    gap: 10px;
+  }
+
+  body.immersive-focus .feedback-explain {
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: 0.86rem;
+    line-height: 1.58;
+  }
+
+  body.immersive-focus .mobile-thumb-bar {
     display: grid;
-    grid-template-columns: 1fr 1.15fr 0.85fr 1.15fr;
+    grid-template-columns: 1fr 1fr 0.82fr 1.15fr;
     gap: 8px;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 46;
+    z-index: 48;
     background: var(--surface);
-    background: color-mix(in srgb, var(--surface) 96%, transparent);
-    backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.06);
+    padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
   }
+
   .thumb-btn {
-    min-height: 42px;
+    min-height: 40px;
     padding: 6px 8px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
     white-space: nowrap;
+    position: relative;
     transition: transform 0.1s ease, background 0.14s ease;
   }
+
   .thumb-btn:active:not(:disabled) {
     transform: scale(0.96);
   }
+
   .thumb-btn:disabled {
-    opacity: 0.4;
+    opacity: 0.38;
   }
+
   .thumb-btn.primary {
     background: var(--primary);
     border-color: var(--primary);
     color: #FFFFFF;
   }
+
   .thumb-btn.starred {
     background: var(--warning-soft);
     border-color: var(--warning-border);
     color: var(--warning);
   }
-  body.has-thumb-bar .main-content {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+
+  .thumb-btn.has-note {
+    border-color: var(--indigo-border);
+    color: var(--indigo);
+    background: var(--indigo-soft);
   }
-  body.has-thumb-bar .toast-container {
-    bottom: calc(74px + env(safe-area-inset-bottom));
+
+  body.immersive-focus .toast-container {
+    bottom: calc(66px + env(safe-area-inset-bottom));
   }
 }
 
 @media (max-width: 720px) {
-  .main-nav {
-    display: none;
+  .main-nav,
+  .desktop-only {
+    display: none !important;
   }
-  .mobile-nav {
+
+  .mobile-only {
+    display: block;
+  }
+
+  .mobile-subbar {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 4px 0;
   }
-  .mobile-thumb-bar {
-    bottom: calc(57px + env(safe-area-inset-bottom));
-    padding: 7px 10px;
-    box-shadow: 0 -4px 14px rgba(28, 25, 23, 0.05);
+
+  .mobile-subbar strong {
+    font-size: 1rem;
+    font-weight: 700;
   }
+
   .main-content {
-    padding: 12px 12px calc(76px + env(safe-area-inset-bottom));
+    padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
   }
-  body.has-thumb-bar .main-content {
-    padding-bottom: calc(134px + env(safe-area-inset-bottom));
-  }
-  .toast-container {
-    bottom: calc(74px + env(safe-area-inset-bottom));
-  }
-  body.has-thumb-bar .toast-container {
-    bottom: calc(132px + env(safe-area-inset-bottom));
-  }
+
   .topbar-inner {
-    height: 52px;
+    height: 50px;
     padding: 0 12px;
   }
+
   .brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
   }
+
   .brand-text strong {
     font-size: 0.94rem;
   }
+
   .brand-text small {
     font-size: 0.7rem;
   }
+
   .icon-btn {
     width: 34px;
     height: 34px;
   }
-  .dash-hero {
-    padding: 18px 16px;
-    gap: 18px;
-  }
-  .hero-title {
-    font-size: 1.28rem;
-  }
-  .hero-desc {
-    font-size: 0.86rem;
-    margin-bottom: 14px;
-  }
-  .hero-actions .btn-lg {
-    flex: 1 1 auto;
-    padding: 10px 14px;
-    font-size: 0.9rem;
-  }
-  .metric-box {
-    padding: 11px 12px;
-  }
-  .metric-value {
-    font-size: 1.26rem;
-  }
-  .drill-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-  .drill-card {
-    padding: 13px 12px;
-  }
-  .drill-card strong {
-    font-size: 0.9rem;
-  }
-  .drill-card p {
-    font-size: 0.76rem;
-    line-height: 1.45;
-  }
-  .practice-toolbar {
-    padding: 9px 10px;
-    margin-bottom: 12px;
-    gap: 8px;
-  }
-  .toolbar-group {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    gap: 6px;
-  }
-  .toolbar-group::-webkit-scrollbar,
-  .segmented::-webkit-scrollbar {
-    display: none;
-  }
-  .segmented {
-    display: flex;
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .seg-btn {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 6px 11px;
-    font-size: 0.82rem;
-  }
-  .filter-select {
-    flex-shrink: 0;
-    height: 34px;
-    font-size: 14px;
-    padding: 0 8px;
-  }
-  .toggle-chip {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 6px 10px;
-    font-size: 0.8rem;
-  }
-  .question-card {
-    padding: 15px 14px 16px;
-    border-radius: 14px;
-  }
-  .q-header {
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-  }
-  .q-stem {
-    margin-bottom: 14px;
-    line-height: 1.65;
-  }
-  .options-list {
-    gap: 9px;
-  }
-  .option-btn {
-    min-height: 48px;
-    padding: 11px 13px;
-    gap: 10px;
-  }
-  .feedback-box {
-    margin-top: 14px;
-    padding: 12px 14px;
-  }
+
   .options-list.judge-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
+
   .options-list.judge-grid .option-btn {
-    min-height: 62px;
+    min-height: 58px;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 14px 10px;
+    padding: 12px 10px;
   }
+
   .options-list.judge-grid .option-text {
     flex: initial;
     font-weight: 600;
   }
+
   .search-options,
   .shortcut-grid {
     grid-template-columns: 1fr;
   }
+
   .kbd-hint {
     display: none;
   }
+
   .search-panel {
     padding: 14px;
   }
+
   .search-input,
   .note-textarea,
   .field-input,
   .jump-input {
     font-size: 16px;
   }
-  .exam-banner {
-    padding: 12px 14px;
-    margin-bottom: 12px;
-  }
-  .exam-timer {
-    font-size: 1.05rem;
-    padding: 5px 10px;
-  }
+
   .result-hero {
     padding: 18px 16px;
   }
+
   .result-score-big {
     font-size: 2.2rem;
   }
@@ -2435,29 +2654,9 @@ mark {
       <!-- VIEW 4: SEARCH -->
       <section id="view-search" class="view" aria-label="题库检索"></section>
     </main>
-
-    <!-- Mobile Bottom Navigation -->
-    <nav class="mobile-nav" aria-label="移动导航">
-      <button class="mobile-nav-btn active" data-view="dashboard" type="button">
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
-        <span>总览</span>
-      </button>
-      <button class="mobile-nav-btn" data-view="practice" type="button">
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10l1.8 1.8L13 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>刷题</span>
-      </button>
-      <button class="mobile-nav-btn" data-view="exam" type="button">
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none"><circle cx="10" cy="11" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M10 8v3.2l2.2 1.3M8 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>模拟考</span>
-      </button>
-      <button class="mobile-nav-btn" data-view="search" type="button">
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span>搜题</span>
-      </button>
-    </nav>
   </div>
 
-  <!-- Mobile Bottom Sheet (Question Palette Drawer) -->
+  <!-- Mobile Bottom Sheet (Question Palette / Note Drawer) -->
   <div id="sheetBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-hidden="true">
     <div id="sheetPanel" class="sheet-panel"></div>
   </div>
@@ -2490,6 +2689,14 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     single: "单选题",
     multiple: "多选题",
     judge: "判断题",
+  };
+  const MODE_SHORT_LABELS = {
+    practice: "顺序",
+    random: "随机",
+    recite: "背题",
+    wrong: "错题",
+    bookmark: "收藏",
+    custom: "专项",
   };
   const HOT_KEYWORDS = [
     "唯物辩证法",
@@ -2628,6 +2835,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
      Runtime UI State
      ------------------------------------------------------------------------ */
   let currentView = "dashboard";
+  let homeSelectedType = "all";
   let sessionStreak = 0;
   let autoNextTimer = null;
 
@@ -2921,9 +3129,9 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     }
   }
 
-  function syncThumbBarClass(active) {
+  function syncImmersiveClass(active) {
     if (document.body && document.body.classList) {
-      document.body.classList.toggle("has-thumb-bar", Boolean(active));
+      document.body.classList.toggle("immersive-focus", Boolean(active));
     }
   }
 
@@ -2970,7 +3178,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     });
 
     if (viewName === "dashboard") {
-      syncThumbBarClass(false);
+      syncImmersiveClass(false);
       renderDashboard();
     } else if (viewName === "practice") {
       if (practice.queue.length === 0) rebuildPracticeQueue({ keepPosition: true });
@@ -2978,7 +3186,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     } else if (viewName === "exam") {
       renderExam();
     } else if (viewName === "search") {
-      syncThumbBarClass(false);
+      syncImmersiveClass(false);
       renderSearch();
     }
 
@@ -3030,7 +3238,94 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
           }).join("")}
         </div>`;
 
+    const selTypePool = homeSelectedType === "all"
+      ? ALL_QUESTIONS
+      : ALL_QUESTIONS.filter((q) => q.type === homeSelectedType);
+    const selTotal = selTypePool.length;
+    const selUndone = selTypePool.filter((q) => !state.records[q.id] || state.records[q.id].attempts === 0).length;
+    const selWrong = selTypePool.filter((q) => Boolean(state.wrongBook[q.id])).length;
+    const selBookmarks = selTypePool.filter((q) => state.bookmarks.includes(q.id)).length;
+
     el.innerHTML = `
+      <!-- Mobile Clean Mode Launcher -->
+      <div class="mobile-only mhome-wrap">
+        <div class="card mhome-stats">
+          <div class="mhome-stats-row tabular">
+            <div class="mhome-stat"><strong>${stats.done}</strong><span>已刷/${stats.total}</span></div>
+            <div class="mhome-stat"><strong style="color:var(--success)">${stats.done > 0 ? stats.accuracy + "%" : "—"}</strong><span>正确率</span></div>
+            <div class="mhome-stat"><strong style="color:${stats.wrongCount > 0 ? "var(--danger)" : "var(--text)"}">${stats.wrongCount}</strong><span>错题本</span></div>
+            <div class="mhome-stat"><strong style="color:var(--warning)">${stats.bookmarkCount}</strong><span>收藏</span></div>
+          </div>
+          <button class="btn btn-primary mhome-resume-btn" id="mResumeBtn" type="button">${escapeHtml(resumeLabel)}</button>
+        </div>
+
+        <div class="card mhome-card">
+          <div class="mhome-section-label">
+            <span>第一步 · 选择题型</span>
+            <span class="tabular">已选 ${selTotal} 题</span>
+          </div>
+          <div class="mhome-type-pills">
+            <button class="mtype-pill tabular ${homeSelectedType === "all" ? "active" : ""}" data-mtype="all" type="button">全部<small>${stats.total}</small></button>
+            <button class="mtype-pill tabular ${homeSelectedType === "single" ? "active" : ""}" data-mtype="single" type="button">单选<small>${stats.byType.single.total}</small></button>
+            <button class="mtype-pill tabular ${homeSelectedType === "multiple" ? "active" : ""}" data-mtype="multiple" type="button">多选<small>${stats.byType.multiple.total}</small></button>
+            <button class="mtype-pill tabular ${homeSelectedType === "judge" ? "active" : ""}" data-mtype="judge" type="button">判断<small>${stats.byType.judge.total}</small></button>
+          </div>
+
+          <div class="mhome-section-label">
+            <span>第二步 · 选择模式进入刷题</span>
+            <span>纯净单屏 · 含解析</span>
+          </div>
+          <div class="mhome-mode-grid">
+            <button class="mmode-btn" data-mmode="practice" type="button">
+              <div class="mmode-top"><strong>顺序刷题</strong><span class="mmode-count tabular">${selTotal}</span></div>
+              <span>逐题稳步刷完</span>
+            </button>
+            <button class="mmode-btn" data-mmode="random" type="button">
+              <div class="mmode-top"><strong>随机刷题</strong><span class="mmode-count tabular">${selTotal}</span></div>
+              <span>打乱题序强化</span>
+            </button>
+            <button class="mmode-btn" data-mmode="recite" type="button">
+              <div class="mmode-top"><strong>背题模式</strong><span class="mmode-count tabular" style="color:var(--success)">${selTotal}</span></div>
+              <span>直看答案与解析</span>
+            </button>
+            <button class="mmode-btn" data-mmode="undone" type="button">
+              <div class="mmode-top"><strong>专刷未做</strong><span class="mmode-count tabular" style="color:var(--indigo)">${selUndone}</span></div>
+              <span>只看没做过的题</span>
+            </button>
+            <button class="mmode-btn" data-mmode="wrong" type="button">
+              <div class="mmode-top"><strong>错题本</strong><span class="mmode-count tabular" style="color:var(--danger)">${selWrong}</span></div>
+              <span>专攻历史错题</span>
+            </button>
+            <button class="mmode-btn" data-mmode="bookmark" type="button">
+              <div class="mmode-top"><strong>收藏夹</strong><span class="mmode-count tabular" style="color:var(--warning)">${selBookmarks}</span></div>
+              <span>重点难题回顾</span>
+            </button>
+          </div>
+
+          <div class="mhome-prefs">
+            <button class="toggle-chip ${state.settings.shuffleOptions ? "active" : ""}" id="mToggleShuffle" type="button">
+              <span class="chip-dot"></span>选项乱序
+            </button>
+            <button class="toggle-chip ${state.settings.autoNext ? "active" : ""}" id="mToggleAutoNext" type="button">
+              <span class="chip-dot"></span>答对自动下题
+            </button>
+          </div>
+        </div>
+
+        <div class="mhome-tools">
+          <button class="mtool-btn" id="mGoExamBtn" type="button">
+            <strong>模拟机考</strong>
+            <span>定时组卷 · 交卷评分</span>
+          </button>
+          <button class="mtool-btn" id="mGoSearchBtn" type="button">
+            <strong>搜题查解析</strong>
+            <span>全库关键词检索</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Full Dashboard -->
+      <div class="desktop-only">
       <div class="card dash-hero">
         <div>
           <span class="hero-eyebrow">马克思主义基本原理 · 机考专项题库</span>
@@ -3142,7 +3437,49 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
         <span>最近 ${Math.min(6, state.examHistory.length)} 次记录</span>
       </div>
       ${historyHtml}
+      </div>
     `;
+
+    // Mobile Mode Launcher Bindings
+    el.querySelector("#mResumeBtn").addEventListener("click", () => {
+      startPractice({
+        mode: state.lastSession.mode || "practice",
+        typeFilter: state.lastSession.typeFilter || "all",
+        statusFilter: state.lastSession.statusFilter || "all",
+        keepPosition: true,
+      });
+    });
+    el.querySelectorAll("[data-mtype]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        homeSelectedType = btn.dataset.mtype;
+        renderDashboard();
+      });
+    });
+    el.querySelectorAll("[data-mmode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.dataset.mmode;
+        if (m === "undone") {
+          startPractice({ mode: "practice", typeFilter: homeSelectedType, statusFilter: "undone" });
+        } else {
+          startPractice({ mode: m, typeFilter: homeSelectedType, statusFilter: "all" });
+        }
+      });
+    });
+    el.querySelector("#mToggleShuffle").addEventListener("click", () => {
+      state.settings.shuffleOptions = !state.settings.shuffleOptions;
+      practice.optionOrderMap = {};
+      saveState();
+      renderDashboard();
+      showToast(state.settings.shuffleOptions ? "已开启选项乱序" : "已恢复原库选项顺序");
+    });
+    el.querySelector("#mToggleAutoNext").addEventListener("click", () => {
+      state.settings.autoNext = !state.settings.autoNext;
+      saveState();
+      renderDashboard();
+      showToast(state.settings.autoNext ? "已开启答对自动下题" : "已关闭答对自动下题");
+    });
+    el.querySelector("#mGoExamBtn").addEventListener("click", () => switchView("exam"));
+    el.querySelector("#mGoSearchBtn").addEventListener("click", () => switchView("search"));
 
     el.querySelector("#dashResumeBtn").addEventListener("click", () => {
       startPractice({
@@ -3404,37 +3741,41 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     `;
 
     if (!q) {
-      syncThumbBarClass(false);
+      syncImmersiveClass(false);
       let emptyTitle = "当前筛选条件下没有题目";
-      let emptyDesc = "你可以切换其他题型或状态筛选，或回到全库继续刷题。";
+      let emptyDesc = "你可以切换其他题型或状态筛选，或回到模式选择页重新开始。";
       if (practice.mode === "wrong") {
         emptyTitle = "错题本为空，太棒了！";
         emptyDesc = "你还没有错题记录，或者所有错题都已被彻底攻克。";
       } else if (practice.mode === "bookmark") {
         emptyTitle = "收藏夹还是空的";
-        emptyDesc = "刷题时点击右上角「收藏」或按键盘 S 键，即可收藏易错题或重点题。";
+        emptyDesc = "刷题时点击右上角「☆」或按键盘 S 键，即可收藏易错题或重点题。";
       } else if (practice.statusFilter === "undone") {
         emptyTitle = "这一类别的题目已经全部刷完啦！";
         emptyDesc = "可以切换到「随机刷题」或「模拟机考」巩固记忆。";
       }
 
       el.innerHTML = `
+        <div class="mobile-subbar">
+          <button class="imm-back-btn" id="emptyBackHomeBtn" type="button">‹ 返回选模式</button>
+          <strong>${MODE_SHORT_LABELS[practice.mode] || "刷题"}</strong>
+          <span style="width:52px;"></span>
+        </div>
         ${toolbarHtml}
         <div class="card empty-state">
           <h3>${emptyTitle}</h3>
           <p>${emptyDesc}</p>
-          <button class="btn btn-primary" id="emptyResetFilterBtn" type="button">返回全部顺序刷题</button>
+          <button class="btn btn-primary" id="emptyResetFilterBtn" type="button">返回模式选择</button>
         </div>
       `;
       bindPracticeToolbarEvents(el);
-      el.querySelector("#emptyResetFilterBtn").addEventListener("click", () => {
-        startPractice({ mode: "practice", typeFilter: "all", statusFilter: "all" });
-      });
+      el.querySelector("#emptyBackHomeBtn").addEventListener("click", () => switchView("dashboard"));
+      el.querySelector("#emptyResetFilterBtn").addEventListener("click", () => switchView("dashboard"));
       return;
     }
 
     const dispOptions = getDisplayedOptions(q, practice.optionOrderMap, state.settings.shuffleOptions);
-    syncThumbBarClass(true);
+    syncImmersiveClass(true);
     const ansKeys = getAnswerKeys(q);
     const sessionAns = practice.sessionAnswers[q.id];
     const isReciteRevealed = practice.mode === "recite" && !practice.reciteHidden;
@@ -3589,7 +3930,25 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
       paletteCellsHtml += `<button class="pal-cell tabular ${statusCls} ${isCur} ${isSt}" data-jump-idx="${i}" type="button">${i + 1}</button>`;
     }
 
+    const modeShort = practice.statusFilter === "undone" && practice.mode === "practice"
+      ? "未做"
+      : (MODE_SHORT_LABELS[practice.mode] || "刷题");
+
     el.innerHTML = `
+      <!-- Mobile Distraction-Free Top Bar -->
+      <div class="immersive-topbar">
+        <button class="imm-back-btn" id="immBackBtn" type="button">‹ 返回</button>
+        <button class="imm-center-btn tabular" id="immCenterBtn" type="button">${modeShort} · ${practice.index + 1}/${totalInQueue}</button>
+        <div class="imm-actions">
+          ${practice.mode === "recite"
+            ? `<button class="imm-icon-btn soft-pill" id="immReciteToggleBtn" type="button">${practice.reciteHidden ? "看答案" : "遮盖"}</button>`
+            : (wrongInfo ? `<button class="imm-icon-btn" id="immRemoveWrongBtn" type="button">斩题</button>` : "")
+          }
+          <button class="imm-icon-btn ${starred ? "starred" : ""}" id="immStarBtn" type="button" aria-label="收藏">${starred ? "★" : "☆"}</button>
+          <button class="imm-icon-btn" id="immFontBtn" type="button" aria-label="切换字号">Aa</button>
+        </div>
+      </div>
+
       ${toolbarHtml}
       <div class="workspace-grid">
         <!-- Main Question Card -->
@@ -3613,7 +3972,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
             </div>
           </div>
 
-          <h2 class="q-stem">${formatStem(q.stem)}</h2>
+          <h2 class="q-stem"><span class="badge badge-${q.type} stem-inline-badge">${TYPE_LABELS[q.type]}</span>${formatStem(q.stem)}</h2>
           ${q.type === "multiple" ? `<div class="q-hint">多选题：请选择所有正确选项（通常 2~4 项），选完后提交。</div>` : ""}
 
           <div class="options-list ${q.type === "judge" ? "judge-grid" : ""}">
@@ -3632,8 +3991,6 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
               <textarea id="noteTextarea" class="note-textarea" placeholder="记下关键词口诀或易混概念，自动随题保存...">${escapeHtml(savedNote)}</textarea>
             </div>
           ` : ""}
-
-          <div class="swipe-hint">左右滑动题卡可快速切换上下题</div>
 
           <div class="q-footer">
             <button class="btn" id="prevQBtn" type="button" ${practice.index === 0 ? "disabled" : ""}>← 上一题</button>
@@ -3679,11 +4036,11 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
         </aside>
       </div>
 
-      <!-- Mobile Sticky Thumb Action Bar -->
+      <!-- Mobile Single Bottom Action Bar -->
       <div class="mobile-thumb-bar" aria-label="快捷刷题操作">
         <button class="thumb-btn" id="mobilePrevBtn" type="button" ${practice.index === 0 ? "disabled" : ""}>‹ 上一题</button>
-        <button class="thumb-btn tabular" id="mobilePaletteBtn" type="button">答题卡 ${practice.index + 1}/${totalInQueue}</button>
-        <button class="thumb-btn ${starred ? "starred" : ""}" id="mobileStarBtn" type="button">${starred ? "★ 已藏" : "☆ 收藏"}</button>
+        <button class="thumb-btn" id="mobilePaletteBtn" type="button">答题卡</button>
+        <button class="thumb-btn ${savedNote ? "has-note" : ""}" id="mobileNoteBtn" type="button">${savedNote ? "笔记●" : "笔记"}</button>
         ${!isAnswered && (!isReciteRevealed) && (q.type === "multiple" || !state.settings.instantSubmit) && practice.draftSelection.size > 0
           ? `<button class="thumb-btn primary" id="mobileSubmitBtn" type="button">提交答案</button>`
           : `<button class="thumb-btn primary" id="mobileNextBtn" type="button" ${practice.index >= totalInQueue - 1 ? "disabled" : ""}>下一题 ›</button>`
@@ -3692,6 +4049,36 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     `;
 
     bindPracticeToolbarEvents(el);
+
+    // Immersive top bar bindings
+    el.querySelector("#immBackBtn").addEventListener("click", () => switchView("dashboard"));
+    el.querySelector("#immCenterBtn").addEventListener("click", () => openPaletteSheet("practice"));
+    el.querySelector("#immStarBtn").addEventListener("click", () => toggleBookmark(q.id));
+    el.querySelector("#immFontBtn").addEventListener("click", () => {
+      const order = ["md", "lg", "xl"];
+      const labels = { md: "标准字号", lg: "偏大字号", xl: "超大字号" };
+      const next = order[(order.indexOf(state.settings.fontSize) + 1) % order.length];
+      state.settings.fontSize = next;
+      saveState();
+      applyVisualSettings();
+      showToast(`已切换为${labels[next]}`);
+    });
+    const immReciteBtn = el.querySelector("#immReciteToggleBtn");
+    if (immReciteBtn) {
+      immReciteBtn.addEventListener("click", () => {
+        practice.reciteHidden = !practice.reciteHidden;
+        renderPractice();
+      });
+    }
+    const immRmWrongBtn = el.querySelector("#immRemoveWrongBtn");
+    if (immRmWrongBtn) {
+      immRmWrongBtn.addEventListener("click", () => {
+        delete state.wrongBook[q.id];
+        saveState();
+        showToast("已从错题本中移出");
+        renderPractice();
+      });
+    }
 
     // Swipe navigation on question card
     attachSwipeHandler(
@@ -3724,7 +4111,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     const mobileNextBtn = el.querySelector("#mobileNextBtn");
     if (mobileNextBtn) mobileNextBtn.addEventListener("click", () => gotoPracticeIndex(practice.index + 1));
     el.querySelector("#mobilePaletteBtn").addEventListener("click", () => openPaletteSheet("practice"));
-    el.querySelector("#mobileStarBtn").addEventListener("click", () => toggleBookmark(q.id));
+    el.querySelector("#mobileNoteBtn").addEventListener("click", () => openNoteSheet(q));
 
     const doRedoCurrent = () => {
       clearAutoNext();
@@ -3932,9 +4319,12 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
 
     exam.timerId = setInterval(() => {
       exam.remainingSec--;
+      const formatted = formatDuration(exam.remainingSec);
       const timerEl = document.getElementById("examTimerValue");
+      const immTimerEl = document.getElementById("immExamTimerValue");
       const timerWrap = document.getElementById("examTimerWrap");
-      if (timerEl) timerEl.textContent = formatDuration(exam.remainingSec);
+      if (timerEl) timerEl.textContent = formatted;
+      if (immTimerEl) immTimerEl.textContent = formatted;
       if (timerWrap) {
         timerWrap.classList.toggle("warn", exam.remainingSec <= 600 && exam.remainingSec > 180);
         timerWrap.classList.toggle("urgent", exam.remainingSec <= 180);
@@ -4050,13 +4440,13 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
   function renderExam() {
     const el = document.getElementById("view-exam");
     if (exam.status === "setup") {
-      syncThumbBarClass(false);
+      syncImmersiveClass(false);
       renderExamSetup(el);
     } else if (exam.status === "active") {
-      syncThumbBarClass(true);
+      syncImmersiveClass(true);
       renderExamActive(el);
     } else {
-      syncThumbBarClass(false);
+      syncImmersiveClass(false);
       renderExamResult(el);
     }
   }
@@ -4064,6 +4454,11 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
   function renderExamSetup(el) {
     const counts = BANK_META.counts;
     el.innerHTML = `
+      <div class="mobile-subbar">
+        <button class="imm-back-btn" id="examSetupBackBtn" type="button">‹ 返回</button>
+        <strong>模拟机考</strong>
+        <span style="width:44px;"></span>
+      </div>
       <div class="section-heading" style="margin-top:0;">
         <h2>选择模拟机考方案</h2>
         <span>交卷前不提示对错，还原真实机考节奏</span>
@@ -4151,6 +4546,8 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
       ` : ""}
     `;
 
+    el.querySelector("#examSetupBackBtn").addEventListener("click", () => switchView("dashboard"));
+
     el.querySelectorAll("[data-start-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const p = EXAM_PRESETS.find((x) => x.id === btn.dataset.startPreset);
@@ -4237,6 +4634,14 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     }).join("");
 
     el.innerHTML = `
+      <div class="immersive-topbar">
+        <button class="imm-back-btn" id="immAbortExamBtn" type="button">‹ 退出</button>
+        <button class="imm-center-btn tabular" id="immExamCenterBtn" type="button"><span id="immExamTimerValue">${formatDuration(exam.remainingSec)}</span> · ${exam.index + 1}/${exam.questions.length}</button>
+        <div class="imm-actions">
+          <button class="imm-icon-btn primary-pill" id="immFinishExamBtn" type="button">交卷</button>
+        </div>
+      </div>
+
       <div class="card exam-banner">
         <div>
           <strong style="font-size:1rem;">${escapeHtml(exam.config.title)}</strong>
@@ -4268,7 +4673,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
             </div>
           </div>
 
-          <h2 class="q-stem">${formatStem(q.stem)}</h2>
+          <h2 class="q-stem"><span class="badge badge-${q.type} stem-inline-badge">${TYPE_LABELS[q.type]}·${pts}分</span>${formatStem(q.stem)}</h2>
           ${q.type === "multiple" ? `<div class="q-hint">多选题：可点击选择多项，再次点击取消勾选。</div>` : ""}
 
           <div class="options-list ${q.type === "judge" ? "judge-grid" : ""}">
@@ -4283,8 +4688,6 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
               `;
             }).join("")}
           </div>
-
-          <div class="swipe-hint">左右滑动题卡可切换上下题</div>
 
           <div class="q-footer">
             <button class="btn" id="examPrevBtn" type="button" ${exam.index === 0 ? "disabled" : ""}>← 上一题</button>
@@ -4348,6 +4751,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
       if (exam.index < exam.questions.length - 1) { exam.index++; renderExam(); }
     });
     el.querySelector("#examMobilePaletteBtn").addEventListener("click", () => openPaletteSheet("exam"));
+    el.querySelector("#immExamCenterBtn").addEventListener("click", () => openPaletteSheet("exam"));
     const toggleFlag = () => {
       if (exam.flagged.has(q.id)) exam.flagged.delete(q.id);
       else exam.flagged.add(q.id);
@@ -4355,7 +4759,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     };
     el.querySelector("#examFlagBtn").addEventListener("click", toggleFlag);
     el.querySelector("#examMobileFlagBtn").addEventListener("click", toggleFlag);
-    el.querySelector("#abortExamBtn").addEventListener("click", () => {
+    const doAbortExam = () => {
       openConfirmModal({
         title: "确定放弃本次模拟机考？",
         message: "退出后当前作答进度将不会计入成绩单。",
@@ -4368,8 +4772,8 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
           renderExam();
         },
       });
-    });
-    el.querySelector("#finishExamBtn").addEventListener("click", () => {
+    };
+    const doFinishExam = () => {
       const unanswered = exam.questions.length - answeredCount;
       openConfirmModal({
         title: "确认交卷评分？",
@@ -4379,7 +4783,11 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
         confirmText: "立即交卷",
         onConfirm: () => submitExam(false),
       });
-    });
+    };
+    el.querySelector("#abortExamBtn").addEventListener("click", doAbortExam);
+    el.querySelector("#immAbortExamBtn").addEventListener("click", doAbortExam);
+    el.querySelector("#finishExamBtn").addEventListener("click", doFinishExam);
+    el.querySelector("#immFinishExamBtn").addEventListener("click", doFinishExam);
   }
 
   function handleExamOptionSelect(origKey) {
@@ -4404,6 +4812,11 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
       : details;
 
     el.innerHTML = `
+      <div class="mobile-subbar">
+        <button class="imm-back-btn" id="examResultBackBtn" type="button">‹ 返回</button>
+        <strong>模考成绩与解析</strong>
+        <span style="width:44px;"></span>
+      </div>
       <div class="card result-hero">
         <div>
           <span class="badge ${pass ? "badge-success" : "badge-danger"}" style="margin-bottom:8px;">
@@ -4497,6 +4910,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
       }).join("")}
     `;
 
+    el.querySelector("#examResultBackBtn").addEventListener("click", () => switchView("dashboard"));
     el.querySelector("#resultNewExamBtn").addEventListener("click", () => {
       exam.status = "setup";
       renderExam();
@@ -4564,6 +4978,11 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
     if (!searchState.initialized) {
       searchState.initialized = true;
       el.innerHTML = `
+        <div class="mobile-subbar">
+          <button class="imm-back-btn" id="searchBackBtn" type="button">‹ 返回</button>
+          <strong>搜题查解析</strong>
+          <span style="width:44px;"></span>
+        </div>
         <div class="card search-panel">
           <div class="search-bar-row">
             <div class="search-input-wrap">
@@ -4589,6 +5008,7 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
 
       const input = el.querySelector("#searchInput");
       const clearBtn = el.querySelector("#searchClearBtn");
+      el.querySelector("#searchBackBtn").addEventListener("click", () => switchView("dashboard"));
       const typeSel = el.querySelector("#searchTypeSelect");
       const ansBtn = el.querySelector("#searchToggleAnsBtn");
 
@@ -4911,6 +5331,49 @@ window.QUESTION_BANK = [{"id": 1, "type": "single", "num": 1, "stem": "垄断利
 
     bd.classList.remove("hidden");
     bd.setAttribute("aria-hidden", "false");
+  }
+
+  function openNoteSheet(q) {
+    const bd = document.getElementById("sheetBackdrop");
+    const panel = document.getElementById("sheetPanel");
+    if (!bd || !panel || !q) return;
+    const saved = state.notes[q.id] || "";
+    panel.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>本题笔记（${TYPE_LABELS[q.type]} #${q.num}）</h3>
+        <button class="modal-close" id="sheetCloseBtn" type="button" aria-label="关闭">×</button>
+      </div>
+      <textarea id="sheetNoteTa" class="note-textarea" style="min-height:110px;" placeholder="记下关键词口诀或易混概念，随题保存在本地...">${escapeHtml(saved)}</textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        ${saved ? `<button class="btn btn-sm btn-danger-outline" id="sheetClearNoteBtn" type="button">清空</button>` : ""}
+        <button class="btn btn-primary btn-sm" id="sheetSaveNoteBtn" type="button">保存笔记</button>
+      </div>
+    `;
+    panel.querySelector("#sheetCloseBtn").addEventListener("click", closePaletteSheet);
+    const ta = panel.querySelector("#sheetNoteTa");
+    panel.querySelector("#sheetSaveNoteBtn").addEventListener("click", () => {
+      const val = ta.value.trim();
+      if (val) state.notes[q.id] = val;
+      else delete state.notes[q.id];
+      saveState();
+      closePaletteSheet();
+      renderPractice();
+      showToast(val ? "笔记已保存" : "笔记已清空");
+    });
+    const clearBtn = panel.querySelector("#sheetClearNoteBtn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        delete state.notes[q.id];
+        saveState();
+        closePaletteSheet();
+        renderPractice();
+        showToast("笔记已清空");
+      });
+    }
+    bd.classList.remove("hidden");
+    bd.setAttribute("aria-hidden", "false");
+    ta.focus();
   }
 
   /* ------------------------------------------------------------------------
